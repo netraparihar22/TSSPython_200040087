@@ -1,0 +1,53 @@
+fun main() {
+    val favnumb = intArrayOf(1,2,3,67)
+    val helloWorld = "Hello2World"
+
+    val evennumb = favnumb.filter {it%2==0}
+    val onlyletters = helloWorld.filter {it.isLetter()}
+
+    val list = listOf(1,2,3).filter {it%2==0}
+
+    val stringList = listOf(
+        "Hello World",
+        "Bye Bye",
+        "Netra Parihar"
+    )
+
+    val integerList = listOf(22,6,2002,1,5,3,0)
+
+    val fliterstring = stringList.myFilter { currentString ->
+        currentString.length > 10
+    }
+
+    val fliterednum = integerList.myFilter { it<3 }
+
+    val result = makeNetworkCall()
+
+    val mappednums = integerList.map { it.toDouble() }
+
+    println(evennumb)
+    println(onlyletters)
+    println(fliterstring)
+    println(fliterednum)
+    println(mappednums)
+
+}
+
+fun makeNetworkCall(): Result<Int, String> {
+    return Result.Failure(error = "went wrong")
+}
+
+fun <T> List<T>.myFilter(predicate: (T) -> Boolean): List<T> { //type T we are passing. generic. our data type T
+    val result = mutableListOf<T>()
+        for(element in this) {
+            if(predicate(element)) {
+                result.add(element) //only add those where predicate is true
+        }
+    }
+    return result.toList()
+}
+
+sealed class Result<out D, out E> {
+    data class Success<D>(val data: D): Result<D, Nothing>()
+    data class Failure<E>(val error: E): Result<Nothing, E>()
+}
