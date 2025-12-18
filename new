@@ -1,0 +1,15 @@
+hi
+my name is netra
+fun <T> List<T>.myFilter(predicate: (T) -> Boolean): List<T> { //type T we are passing. generic. our data type T
+    val result = mutableListOf<T>()
+        for(element in this) {
+            if(predicate(element)) {
+                result.add(element) //only add those where predicate is true
+        }
+    }
+    return result.toList()
+}
+
+sealed class Result<out D, out E> {
+    data class Success<D>(val data: D): Result<D, Nothing>()
+    data class Failure<E>(val error: E): Result<Nothing, E>()
